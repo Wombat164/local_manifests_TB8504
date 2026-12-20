@@ -19,24 +19,13 @@ A local manifest that builds LineageOS 21 (Android 14) for the Lenovo Tab 4 8 Wi
   rules stay on userdebug and eng, vendor_init no longer writes core /data directories, vendor daemons use vendor
   properties, and the legacy camera stack is marked as sharing data across the core/vendor line.
 
-## Build
-```
-repo init -u https://github.com/LineageOS-UL/android.git -b lineage-21.0 --git-lfs
-mkdir -p .repo/local_manifests
-curl -fsSL -o .repo/local_manifests/tb8504.xml \
-  https://raw.githubusercontent.com/Wombat164/local_manifests_TB8504/main/tb8504.xml
-repo sync -c -j8
-export ALLOW_MISSING_DEPENDENCIES=true
-source build/envsetup.sh
-lunch lineage_TB8504-ap2a-user
-m target-files-package otatools-package
-```
-`ALLOW_MISSING_DEPENDENCIES` is needed because the device's product packages name a few modules this tree no longer
-has. Sign the target files with your own release keys before flashing (`sign_target_files_apks`, then
-`ota_from_target_files`).
+## Build, sign, flash
+The full recipe, with the reason for every step, is in [docs/BUILD.md](docs/BUILD.md): host, sources, the user build,
+your own keys (`tools/make-keys.sh`), signing (`tools/sign.sh`) and flashing.
 
 ## Status
 - 2026-12-19: the user build completes (target files and otatools).
+- 2026-12-20: signed with own keys (APK and APEX) into a flashable OTA package with `tools/sign.sh`.
 - Not yet tested on a device. To check after flashing: Wi-Fi on and scan, camera preview and photo, Bluetooth, and
   `dmesg | grep avc` for new SELinux denials.
 
