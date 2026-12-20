@@ -1,8 +1,10 @@
-"""Check that tb8504.xml is well-formed and that every project and revision exists on GitHub."""
+"""Check that tb8504.xml is well-formed and that every project and revision exists on GitHub.
 
+Uses git ls-remote rather than the GitHub API, which rate-limits anonymous CI runners.
+"""
+
+import subprocess
 import sys
-import urllib.error
-import urllib.request
 import xml.etree.ElementTree as ET
 
 
@@ -11,13 +13,15 @@ def main(path: str = "tb8504.xml") -> int:
     bad = 0
     for project in root.iter("project"):
         name, rev = project.get("name"), project.get("revision")
-        url = f"https://api.github.com/repos/{name}/branches/{rev}"
-        request = urllib.request.Request(url, headers={"User-Agent": "manifest-check"})
-        try:
-            with urllib.request.urlopen(request, timeout=30):
-                print("ok  ", name, rev)
-        except urllib.error.URLError as error:
-            print("FAIL", name, rev, error)
+        url = f"https://github.com/{name}"
+        result = subprocess.run(
+            ["git", "ls-remote", "--exit-code", url, f"refs/heads/{rev}"],
+            capture_output=True, text=True, timeout=60, check=False,
+        )
+        if result.returncode == 0:
+            print("ok  ", name, rev)
+        else:
+            print("FAIL", name, rev, result.stderr.strip() or f"no branch {rev}")
             bad += 1
     return 1 if bad else 0
 
