@@ -37,7 +37,7 @@
   <project path="vendor/lineage" name="Wombat164/android_vendor_lineage" remote="gh" revision="lineage-21.0-merged" />
 
   <!-- Device -->
-  <project path="device/lenovo/TB8504" name="vdhome-dev/device_lenovo_TB8504-old" remote="gh" revision="fixes/2026-12-pre-build" />
-  <project path="kernel/lenovo/msm8917" name="vdhome-dev/kernel_lenovo_msm8917" remote="gh" revision="security/2021-backports" />
+  <project path="device/lenovo/TB8504" name="Wombat164/device_lenovo_TB8504-old" remote="gh" revision="fixes/2026-12-pre-build" />
+  <project path="kernel/lenovo/msm8917" name="Wombat164/kernel_lenovo_msm8917" remote="gh" revision="security/2021-backports" />
   <project path="vendor/lenovo/TB8504" name="TB8504/vendor_lenovo_TB8504" remote="gh" revision="lineage-21.0" />
 </manifest>
