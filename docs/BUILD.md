@@ -81,11 +81,13 @@ adb shell twrp wipe cache
 adb shell twrp wipe dalvik
 adb shell twrp format data
 adb shell twrp sideload
+adb wait-for-sideload
 adb sideload lineage-21.0-TB8504-signed.zip
 adb reboot
 ```
 - Format data is required: stock and older LineageOS use full-disk encryption, this build uses file-based
   encryption.
+- `twrp sideload` restarts the USB connection: without `wait-for-sideload` the next command finds no device.
 - `adb sideload` can stop at about 47 % with "Total xfer"; that is normal.
 - The package does not write recovery. To let a recovery verify your later updates, write `IMAGES/recovery.img`
   from `signed-target_files.zip` to the recovery partition after a good first boot.
