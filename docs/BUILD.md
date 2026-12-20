@@ -72,7 +72,7 @@ Before writing anything, from TWRP (`fastboot boot` a TWRP image for this device
   hold calibration and modem state: `persist`, `modemst1`, `modemst2`, `fsg`, `fsc`, `devinfo`
   (`adb exec-out "dd if=/dev/block/bootdevice/by-name/persist" > persist.img`, and so on). Compare hashes.
 - Check the firmware: `adb shell "grep -a -o -m1 'TZ\.BF\.[0-9.]*-[0-9]*' /dev/block/bootdevice/by-name/tz"`.
-  This build was tested on `TZ.BF.4.0.5-00086` (latest Lenovo 8.1 stock). On older firmware, flash the latest stock
+  This build expects `TZ.BF.4.0.5-00086` (latest Lenovo 8.1 stock). On older firmware, flash the latest stock
   first: the package's own check only warns, after it has written system and boot.
 
 Then, in TWRP:
