@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Local manifest for the Lenovo Tab 4 8 (TB-8504F) user build on LineageOS-UL lineage-21.0.
+     Copy to .repo/local_manifests/ after repo init; see README.md. -->
+<manifest>
+  <remote name="gh" fetch="https://github.com/" />
+
+  <!-- LineageOS-UL projects with LineageOS lineage-21.0 merged in (system/sepolicy: su revert) -->
+  <remove-project name="LineageOS-UL/android_art" />
+  <project path="art" name="Wombat164/android_art" remote="gh" revision="lineage-21.0-merged" />
+  <remove-project name="LineageOS-UL/android_bionic" />
+  <project path="bionic" name="Wombat164/android_bionic" remote="gh" revision="lineage-21.0-merged" />
+  <remove-project name="LineageOS-UL/android_external_wpa_supplicant_8" />
+  <project path="external/wpa_supplicant_8" name="Wombat164/android_external_wpa_supplicant_8" remote="gh" revision="lineage-21.0-merged" />
+  <remove-project name="LineageOS-UL/android_frameworks_av" />
+  <project path="frameworks/av" name="Wombat164/android_frameworks_av" remote="gh" revision="lineage-21.0-merged" />
+  <remove-project name="LineageOS-UL/android_frameworks_base" />
+  <project path="frameworks/base" name="Wombat164/android_frameworks_base" remote="gh" revision="lineage-21.0-merged" />
+  <remove-project name="LineageOS-UL/android_frameworks_native" />
+  <project path="frameworks/native" name="Wombat164/android_frameworks_native" remote="gh" revision="lineage-21.0-merged" />
+  <remove-project name="LineageOS-UL/android_frameworks_opt_telephony" />
+  <project path="frameworks/opt/telephony" name="Wombat164/android_frameworks_opt_telephony" remote="gh" revision="lineage-21.0-merged" />
+  <remove-project name="LineageOS-UL/android_hardware_interfaces" />
+  <project path="hardware/interfaces" name="Wombat164/android_hardware_interfaces" remote="gh" revision="lineage-21.0-merged" />
+  <remove-project name="LineageOS-UL/android_packages_apps_Nfc" />
+  <project path="packages/apps/Nfc" name="Wombat164/android_packages_apps_Nfc" remote="gh" revision="lineage-21.0-merged" />
+  <remove-project name="LineageOS-UL/android_packages_modules_adb" />
+  <project path="packages/modules/adb" name="Wombat164/android_packages_modules_adb" remote="gh" revision="lineage-21.0-merged" />
+  <remove-project name="LineageOS-UL/android_packages_modules_Bluetooth" />
+  <project path="packages/modules/Bluetooth" name="Wombat164/android_packages_modules_Bluetooth" remote="gh" revision="lineage-21.0-merged" />
+  <remove-project name="LineageOS-UL/android_packages_modules_Connectivity" />
+  <project path="packages/modules/Connectivity" name="Wombat164/android_packages_modules_Connectivity" remote="gh" revision="lineage-21.0-merged" />
+  <remove-project name="LineageOS-UL/android_packages_services_Telephony" />
+  <project path="packages/services/Telephony" name="Wombat164/android_packages_services_Telephony" remote="gh" revision="lineage-21.0-merged" />
+  <remove-project name="LineageOS-UL/android_system_sepolicy" />
+  <project path="system/sepolicy" name="Wombat164/android_system_sepolicy" remote="gh" revision="lineage-21.0-merged" />
+  <remove-project name="LineageOS-UL/android_vendor_lineage" />
+  <project path="vendor/lineage" name="Wombat164/android_vendor_lineage" remote="gh" revision="lineage-21.0-merged" />
+
+  <!-- Device -->
+  <project path="device/lenovo/TB8504" name="vdhome-dev/device_lenovo_TB8504-old" remote="gh" revision="fixes/2026-12-pre-build" />
+  <project path="kernel/lenovo/msm8917" name="vdhome-dev/kernel_lenovo_msm8917" remote="gh" revision="security/2021-backports" />
+  <project path="vendor/lenovo/TB8504" name="TB8504/vendor_lenovo_TB8504" remote="gh" revision="lineage-21.0" />
+</manifest>
